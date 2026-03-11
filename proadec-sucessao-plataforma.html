@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROADEC Brasil - Plataforma de Sucessão</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .header-title {
+            font-size: 1.5em;
+            color: #1a365d;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-header {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-save {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-share {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-share:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .btn-clear {
+            background: #fc8181;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background: #f56565;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            background: white;
+            padding: 0 40px;
+            display: flex;
+            gap: 5px;
+            border-bottom: 3px solid #e2e8f0;
+        }
+
+        .tab-button {
+            padding: 15px 30px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: -3px;
+        }
+
+        .tab-button:hover {
+            color: #2d3748;
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            color: #2c5282;
+            border-bottom-color: #2c5282;
+            background: #edf2f7;
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Common Styles */
+        h2 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.05em;
+        }
+
+        .input-section {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4299e1;
+        }
+
+        button.btn-primary {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button.btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(66, 153, 225, 0.4);
+        }
+
+        /* Status Messages */
+        .status-message {
+            position: fixed;
+            top: 100px;
+            right: 40px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .status-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .status-message.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #38a169;
+        }
+
+        .status-message.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #e53e3e;
+        }
+
+        /* Share Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .modal-header h3 {
+            color: #2d3748;
+            font-size: 1.5em;
+        }
+
+        .close-modal {
+            font-size: 2em;
+            color: #718096;
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            padding: 0;
+            width: auto;
+        }
+
+        .close-modal:hover {
+            color: #2d3748;
+        }
+
+        .share-link-container {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .share-link {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #4a5568;
+            word-break: break-all;
+        }
+
+        .btn-copy {
+            background: #4299e1;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-copy:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: #90cdf4;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .tabs-nav {
+                overflow-x: auto;
+                padding: 0 20px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .tab-content {
+                padding: 20px;
+            }
+
+            .status-message {
+                right: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-container">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjYwIiB2aWV3Qm94PSIwIDAgMjAwIDYwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0IHg9IjEwIiB5PSI0MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM2IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFhMzY1ZCI+UFJPQURFQzwvdGV4dD48dGV4dCB4PSIxMCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzJjNTI4MiI+U1VSVEVDTyBHUk9VUDwvdGV4dD48L3N2Zz4=" alt="PROADEC Brasil" class="logo">
+            <div class="header-title">Plataforma de Sucessão</div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-header btn-save" onclick="saveAllData()">💾 Salvar Dados</button>
+            <button class="btn-header btn-share" onclick="openShareModal()">🔗 Compartilhar</button>
+            <button class="btn-header btn-clear" onclick="clearAllData()">🗑️ Limpar Tudo</button>
+        </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-nav">
+        <button class="tab-button active" onclick="switchTab('matriz')">📊 Matriz de Criticidade</button>
+        <button class="tab-button" onclick="switchTab('ninebox')">📈 9-Box Grid</button>
+        <button class="tab-button" onclick="switchTab('pipeline')">⏱️ Pipeline de Sucessão</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Tab 1: Matriz de Criticidade -->
+        <div id="tab-matriz" class="tab-content active">
+            <h2>📊 Matriz de Criticidade de Posições</h2>
+            <p class="subtitle">Identifique quais posições são verdadeiramente estratégicas</p>
+            
+            <div class="input-section">
+                <h3 style="margin-bottom: 20px; color: #2d3748;">➕ Adicionar Nova Posição</h3>
+                
+                <div style="margin-bottom: 20px;">
+                    <label>Nome da Posição / Cargo:</label>
+                    <input type="text" id="positionName" placeholder="Ex: Diretor de TI, VP Comercial...">
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label>Impacto no Negócio (1-5):</label>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9em; color: #718096; margin-bottom: 8px;">
+                        <span>1 - Local/Operacional</span>
+                        <span>5 - Estratégico/Empresa</span>
+                    </div>
+                    <input type="range" id="businessImpact" min="1" max="5" value="3">
+                    <div style="text-align: center; font-size: 1.8em; font-weight: bold; color: #4299e1; margin: 10px 0;" id="impactValue">3</div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label>Dificuldade de Substituição (1-5):</label>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9em; color: #718096; margin-bottom: 8px;">
+                        <span>1 - Fácil Substituir</span>
+                        <span>5 - Conhecimento Único</span>
+                    </div>
+                    <input type="range" id="replacementDifficulty" min="1" max="5" value="3">
+                    <div style="text-align: center; font-size: 1.8em; font-weight: bold; color: #4299e1; margin: 10px 0;" id="difficultyValue">3</div>
+                </div>
+                
+                <button class="btn-primary" onclick="addPosition()">➕ Adicionar à Matriz</button>
+            </div>
+
+            <div id="positionsListMatriz"></div>
+        </div>
+
+        <!-- Tab 2: 9-Box Grid -->
+        <div id="tab-ninebox" class="tab-content">
+            <h2>📈 9-Box Grid: Performance x Potencial</h2>
+            <p class="subtitle">Avalie e identifique seus High Potentials</p>
+            
+            <div class="input-section">
+                <h3 style="margin-bottom: 20px; color: #2d3748;">➕ Adicionar Pessoa à Grid</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label>Nome Completo:</label>
+                        <input type="text" id="personName" placeholder="Ex: João Silva">
+                    </div>
+                    <div>
+                        <label>Cargo Atual:</label>
+                        <input type="text" id="personRole" placeholder="Ex: Gerente de Marketing">
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label>Performance Atual:</label>
+                        <select id="performance">
+                            <option value="low">Low - Abaixo das Expectativas</option>
+                            <option value="medium" selected>Medium - Atende Expectativas</option>
+                            <option value="high">High - Supera Expectativas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Potencial (3 As):</label>
+                        <select id="potential">
+                            <option value="low">Low - Limitado</option>
+                            <option value="medium" selected>Medium - 1 nível acima</option>
+                            <option value="high">High - 2+ níveis acima</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="addPerson()">➕ Adicionar à 9-Box Grid</button>
+            </div>
+
+            <div id="peopleListNinebox"></div>
+        </div>
+
+        <!-- Tab 3: Pipeline de Sucessão -->
+        <div id="tab-pipeline" class="tab-content">
+            <h2>⏱️ Pipeline de Sucessão</h2>
+            <p class="subtitle">Mapeie sucessores por nível de prontidão</p>
+            
+            <div class="input-section">
+                <h3 style="margin-bottom: 20px; color: #2d3748;">➕ Mapear Sucessor para Posição</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label>Posição-Alvo:</label>
+                        <input type="text" id="targetPosition" placeholder="Ex: VP de Operações">
+                    </div>
+                    <div>
+                        <label>Incumbente Atual:</label>
+                        <input type="text" id="currentIncumbent" placeholder="Ex: Maria Souza">
+                    </div>
+                    <div>
+                        <label>Risco de Vacância:</label>
+                        <select id="vacancyRisk">
+                            <option value="low">Baixo (3+ anos)</option>
+                            <option value="moderate">Moderado (1-3 anos)</option>
+                            <option value="critical">Crítico (< 1 ano)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label>Nome do Sucessor:</label>
+                        <input type="text" id="successorName" placeholder="Ex: João Pedro">
+                    </div>
+                    <div>
+                        <label>Cargo Atual do Sucessor:</label>
+                        <input type="text" id="successorRole" placeholder="Ex: Gerente de Projetos">
+                    </div>
+                    <div>
+                        <label>Prontidão:</label>
+                        <select id="readiness">
+                            <option value="now">Ready Now (0-6 meses)</option>
+                            <option value="1-2" selected>Ready in 1-2 Years</option>
+                            <option value="3plus">Ready in 3+ Years</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="addSuccessor()">➕ Adicionar ao Pipeline</button>
+            </div>
+
+            <div id="pipelineList"></div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔗 Compartilhar Plano de Sucessão</h3>
+                <button class="close-modal" onclick="closeShareModal()">&times;</button>
+            </div>
+            <p style="color: #4a5568; margin-bottom: 20px;">
+                Copie o link abaixo para compartilhar seus dados. Qualquer pessoa com este link poderá visualizar e editar as informações.
+            </p>
+            <div class="share-link-container">
+                <textarea id="shareLink" class="share-link" readonly rows="4"></textarea>
+                <button class="btn-copy" onclick="copyShareLink()">📋 Copiar Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Message -->
+    <div id="statusMessage" class="status-message"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2024 PROADEC Brasil - Surteco Group | Plataforma de Planejamento de Sucessão</p>
+    </div>
+
+    <script>
+        // Global Data Store
+        let appData = {
+            positions: [],
+            people: [],
+            pipeline: []
+        };
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Status Messages
+        function showStatus(message, type = 'success') {
+            const statusEl = document.getElementById('statusMessage');
+            statusEl.textContent = message;
+            statusEl.className = 'status-message ' + type + ' show';
+            setTimeout(() => {
+                statusEl.classList.remove('show');
+            }, 3000);
+        }
+
+        // Save All Data
+        function saveAllData() {
+            try {
+                localStorage.setItem('proadecSuccessionData', JSON.stringify(appData));
+                showStatus('✅ Dados salvos com sucesso!', 'success');
+            } catch (error) {
+                showStatus('❌ Erro ao salvar dados', 'error');
+                console.error(error);
+            }
+        }
+
+        // Load All Data
+        function loadAllData() {
+            try {
+                // First try to load from URL
+                const urlData = loadFromURL();
+                if (urlData) {
+                    appData = urlData;
+                    showStatus('✅ Dados carregados do link compartilhado!', 'success');
+                } else {
+                    // If no URL data, load from localStorage
+                    const savedData = localStorage.getItem('proadecSuccessionData');
+                    if (savedData) {
+                        appData = JSON.parse(savedData);
+                    }
+                }
+                renderAll();
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+            }
+        }
+
+        // Clear All Data
+        function clearAllData() {
+            if (confirm('⚠️ Tem certeza que deseja limpar TODOS os dados? Esta ação não pode ser desfeita.')) {
+                appData = {
+                    positions: [],
+                    people: [],
+                    pipeline: []
+                };
+                localStorage.removeItem('proadecSuccessionData');
+                renderAll();
+                showStatus('🗑️ Todos os dados foram limpos!', 'success');
+            }
+        }
+
+        // Share Modal
+        function openShareModal() {
+            const encodedData = btoa(encodeURIComponent(JSON.stringify(appData)));
+            const shareURL = window.location.origin + window.location.pathname + '?data=' + encodedData;
+            document.getElementById('shareLink').value = shareURL;
+            document.getElementById('shareModal').style.display = 'block';
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+
+        function copyShareLink() {
+            const shareLink = document.getElementById('shareLink');
+            shareLink.select();
+            document.execCommand('copy');
+            showStatus('📋 Link copiado para a área de transferência!', 'success');
+        }
+
+        // Load data from URL
+        function loadFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dataParam = urlParams.get('data');
+            if (dataParam) {
+                try {
+                    return JSON.parse(decodeURIComponent(atob(dataParam)));
+                } catch (error) {
+                    console.error('Erro ao decodificar dados da URL:', error);
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        // ========== TAB 1: MATRIZ DE CRITICIDADE ==========
+        
+        function addPosition() {
+            const name = document.getElementById('positionName').value.trim();
+            const impact = parseInt(document.getElementById('businessImpact').value);
+            const difficulty = parseInt(document.getElementById('replacementDifficulty').value);
+            
+            if (!name) {
+                showStatus('❌ Por favor, insira o nome da posição!', 'error');
+                return;
+            }
+            
+            appData.positions.push({
+                name: name,
+                impact: impact,
+                difficulty: difficulty,
+                id: Date.now()
+            });
+            
+            // Clear form
+            document.getElementById('positionName').value = '';
+            document.getElementById('businessImpact').value = 3;
+            document.getElementById('replacementDifficulty').value = 3;
+            document.getElementById('impactValue').textContent = '3';
+            document.getElementById('difficultyValue').textContent = '3';
+            
+            renderMatriz();
+            saveAllData();
+            showStatus('✅ Posição adicionada!', 'success');
+        }
+
+        function deletePosition(id) {
+            if (confirm('Tem certeza que deseja remover esta posição?')) {
+                appData.positions = appData.positions.filter(p => p.id !== id);
+                renderMatriz();
+                saveAllData();
+                showStatus('🗑️ Posição removida!', 'success');
+            }
+        }
+
+        function renderMatriz() {
+            const container = document.getElementById('positionsListMatriz');
+            
+            if (appData.positions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #718096; padding: 40px;">Nenhuma posição adicionada ainda.</p>';
+                return;
+            }
+            
+            const sorted = [...appData.positions].sort((a, b) => {
+                const scoreA = a.impact + a.difficulty;
+                const scoreB = b.impact + b.difficulty;
+                return scoreB - scoreA;
+            });
+            
+            let html = '<h3 style="color: #2d3748; margin: 30px 0 20px;">📋 Posições Mapeadas</h3>';
+            html += '<div style="display: grid; gap: 15px;">';
+            
+            sorted.forEach(pos => {
+                const priority = getPriority(pos.impact, pos.difficulty);
+                html += `
+                    <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid ${priority.color}; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div>
+                            <div style="font-weight: bold; color: #2d3748; margin-bottom: 5px;">${pos.name}</div>
+                            <div style="color: #718096; font-size: 0.9em;">Impacto: ${pos.impact}/5 | Dificuldade: ${pos.difficulty}/5</div>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <span style="background: ${priority.bgColor}; color: ${priority.color}; padding: 6px 12px; border-radius: 20px; font-size: 0.85em; font-weight: 600;">${priority.label}</span>
+                            <button onclick="deletePosition(${pos.id})" style="background: #fc8181; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">🗑️ Remover</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function getPriority(impact, difficulty) {
+            if (impact >= 4 && difficulty >= 4) {
+                return { label: '🚨 CRÍTICO', color: '#e53e3e', bgColor: '#fed7d7' };
+            }
+            if (impact >= 4 || difficulty >= 4) {
+                return { label: '🔶 IMPORTANTE', color: '#dd6b20', bgColor: '#feebc8' };
+            }
+            if (impact >= 3 && difficulty >= 3) {
+                return { label: '📊 MONITORAR', color: '#d69e2e', bgColor: '#fefcbf' };
+            }
+            return { label: '✅ ESTÁVEL', color: '#38a169', bgColor: '#c6f6d5' };
+        }
+
+        // ========== TAB 2: 9-BOX GRID ==========
+        
+        function addPerson() {
+            const name = document.getElementById('personName').value.trim();
+            const role = document.getElementById('personRole').value.trim();
+            const performance = document.getElementById('performance').value;
+            const potential = document.getElementById('potential').value;
+            
+            if (!name) {
+                showStatus('❌ Por favor, insira o nome da pessoa!', 'error');
+                return;
+            }
+            
+            appData.people.push({
+                name: name,
+                role: role,
+                performance: performance,
+                potential: potential,
+                id: Date.now()
+            });
+            
+            // Clear form
+            document.getElementById('personName').value = '';
+            document.getElementById('personRole').value = '';
+            
+            renderNinebox();
+            saveAllData();
+            showStatus('✅ Pessoa adicionada à 9-Box!', 'success');
+        }
+
+        function deletePerson(id) {
+            if (confirm('Tem certeza que deseja remover esta pessoa?')) {
+                appData.people = appData.people.filter(p => p.id !== id);
+                renderNinebox();
+                saveAllData();
+                showStatus('🗑️ Pessoa removida!', 'success');
+            }
+        }
+
+        function renderNinebox() {
+            const container = document.getElementById('peopleListNinebox');
+            
+            if (appData.people.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #718096; padding: 40px;">Nenhuma pessoa adicionada ainda.</p>';
+                return;
+            }
+            
+            let html = '<h3 style="color: #2d3748; margin: 30px 0 20px;">👥 Pessoas na 9-Box Grid</h3>';
+            html += '<div style="display: grid; gap: 15px;">';
+            
+            appData.people.forEach(person => {
+                const category = getCategory(person.performance, person.potential);
+                html += `
+                    <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid ${category.color}; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <div>
+                            <div style="font-weight: bold; color: #2d3748; margin-bottom: 5px;">${person.name}</div>
+                            <div style="color: #718096; font-size: 0.9em; margin-bottom: 5px;">${person.role || 'Cargo não especificado'}</div>
+                            <div style="color: #4a5568; font-size: 0.85em;">Performance: ${person.performance.toUpperCase()} | Potencial: ${person.potential.toUpperCase()}</div>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <span style="background: ${category.bgColor}; color: ${category.color}; padding: 6px 12px; border-radius: 20px; font-size: 0.85em; font-weight: 600;">${category.label}</span>
+                            <button onclick="deletePerson(${person.id})" style="background: #fc8181; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600;">🗑️ Remover</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function getCategory(performance, potential) {
+            if (performance === 'high' && potential === 'high') {
+                return { label: '⭐ HIGH POTENTIAL', color: '#38a169', bgColor: '#c6f6d5' };
+            }
+            if (performance === 'high' && potential === 'medium') {
+                return { label: '🎯 FUTURO LÍDER', color: '#4299e1', bgColor: '#bee3f8' };
+            }
+            if (performance === 'high' && potential === 'low') {
+                return { label: '💼 ESPECIALISTA', color: '#805ad5', bgColor: '#e9d8fd' };
+            }
+            if (performance === 'medium' && potential === 'high') {
+                return { label: '📈 DESENVOLVIMENTO', color: '#dd6b20', bgColor: '#feebc8' };
+            }
+            if (performance === 'medium' && potential === 'medium') {
+                return { label: '⚖️ CORE PLAYER', color: '#718096', bgColor: '#e2e8f0' };
+            }
+            if (performance === 'low') {
+                return { label: '⚠️ ATENÇÃO', color: '#e53e3e', bgColor: '#fed7d7' };
+            }
+            return { label: '📊 AVALIAR', color: '#718096', bgColor: '#e2e8f0' };
+        }
+
+        // ========== TAB 3: PIPELINE ==========
+        
+        function addSuccessor() {
+            const targetPosition = document.getElementById('targetPosition').value.trim();
+            const currentIncumbent = document.getElementById('currentIncumbent').value.trim();
+            const vacancyRisk = document.getElementById('vacancyRisk').value;
+            const successorName = document.getElementById('successorName').value.trim();
+            const successorRole = document.getElementById('successorRole').value.trim();
+            const readiness = document.getElementById('readiness').value;
+            
+            if (!targetPosition || !successorName) {
+                showStatus('❌ Por favor, preencha pelo menos Posição-Alvo e Nome do Sucessor!', 'error');
+                return;
+            }
+            
+            // Find or create position entry
+            let positionEntry = appData.pipeline.find(p => p.targetPosition === targetPosition);
+            if (!positionEntry) {
+                positionEntry = {
+                    targetPosition: targetPosition,
+                    currentIncumbent: currentIncumbent,
+                    vacancyRisk: vacancyRisk,
+                    successors: []
+                };
+                appData.pipeline.push(positionEntry);
+            }
+            
+            // Add successor
+            positionEntry.successors.push({
+                name: successorName,
+                role: successorRole,
+                readiness: readiness,
+                id: Date.now()
+            });
+            
+            // Clear form
+            document.getElementById('successorName').value = '';
+            document.getElementById('successorRole').value = '';
+            
+            renderPipeline();
+            saveAllData();
+            showStatus('✅ Sucessor adicionado ao pipeline!', 'success');
+        }
+
+        function deleteSuccessor(positionName, successorId) {
+            if (confirm('Tem certeza que deseja remover este sucessor?')) {
+                const position = appData.pipeline.find(p => p.targetPosition === positionName);
+                if (position) {
+                    position.successors = position.successors.filter(s => s.id !== successorId);
+                    if (position.successors.length === 0) {
+                        appData.pipeline = appData.pipeline.filter(p => p.targetPosition !== positionName);
+                    }
+                }
+                renderPipeline();
+                saveAllData();
+                showStatus('🗑️ Sucessor removido!', 'success');
+            }
+        }
+
+        function renderPipeline() {
+            const container = document.getElementById('pipelineList');
+            
+            if (appData.pipeline.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #718096; padding: 40px;">Nenhuma posição mapeada ainda.</p>';
+                return;
+            }
+            
+            let html = '<h3 style="color: #2d3748; margin: 30px 0 20px;">📊 Pipeline de Sucessão</h3>';
+            
+            appData.pipeline.forEach(position => {
+                const riskInfo = getRiskInfo(position.vacancyRisk);
+                
+                html += `
+                    <div style="background: white; border: 2px solid #e2e8f0; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #e2e8f0;">
+                            <div>
+                                <div style="font-size: 1.4em; font-weight: bold; color: #2d3748;">${position.targetPosition}</div>
+                                <div style="color: #718096; margin-top: 5px;">Atual: ${position.currentIncumbent || 'Não especificado'} | Total de Sucessores: ${position.successors.length}</div>
+                            </div>
+                            <span style="background: ${riskInfo.bgColor}; color: ${riskInfo.color}; padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9em;">${riskInfo.label}</span>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                            ${renderSuccessorColumn(position, 'now', '🟢 Ready Now')}
+                            ${renderSuccessorColumn(position, '1-2', '🟡 Ready 1-2 Anos')}
+                            ${renderSuccessorColumn(position, '3plus', '🔵 Ready 3+ Anos')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function renderSuccessorColumn(position, readinessLevel, title) {
+            const successors = position.successors.filter(s => s.readiness === readinessLevel);
+            
+            let html = `
+                <div style="background: #f7fafc; border-radius: 10px; padding: 15px;">
+                    <div style="font-weight: bold; text-align: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #cbd5e0; color: #2d3748;">${title}</div>
+            `;
+            
+            if (successors.length === 0) {
+                html += '<div style="text-align: center; color: #a0aec0; padding: 20px; font-style: italic; font-size: 0.9em;">Nenhum sucessor</div>';
+            } else {
+                successors.forEach(s => {
+                    html += `
+                        <div style="background: white; border-radius: 8px; padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+                            <div style="font-weight: bold; color: #2d3748; margin-bottom: 3px;">${s.name}</div>
+                            <div style="color: #718096; font-size: 0.85em; margin-bottom: 8px;">${s.role || 'Cargo não especificado'}</div>
+                            <button onclick="deleteSuccessor('${position.targetPosition}', ${s.id})" style="background: #fc8181; color: white; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; font-weight: 600; width: 100%;">🗑️ Remover</button>
+                        </div>
+                    `;
+                });
+            }
+            
+            html += '</div>';
+            return html;
+        }
+
+        function getRiskInfo(risk) {
+            const info = {
+                low: { label: '✅ Risco Baixo', color: '#22543d', bgColor: '#c6f6d5' },
+                moderate: { label: '⚠️ Risco Moderado', color: '#c05621', bgColor: '#feebc8' },
+                critical: { label: '🚨 Risco Crítico', color: '#c53030', bgColor: '#fed7d7' }
+            };
+            return info[risk] || info.low;
+        }
+
+        // ========== INITIALIZATION ==========
+        
+        function renderAll() {
+            renderMatriz();
+            renderNinebox();
+            renderPipeline();
+        }
+
+        // Slider event listeners
+        document.getElementById('businessImpact').addEventListener('input', function() {
+            document.getElementById('impactValue').textContent = this.value;
+        });
+        
+        document.getElementById('replacementDifficulty').addEventListener('input', function() {
+            document.getElementById('difficultyValue').textContent = this.value;
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('shareModal');
+            if (event.target == modal) {
+                closeShareModal();
+            }
+        }
+
+        // Auto-save every 30 seconds
+        setInterval(() => {
+            if (appData.positions.length > 0 || appData.people.length > 0 || appData.pipeline.length > 0) {
+                saveAllData();
+            }
+        }, 30000);
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            loadAllData();
+        });
+    </script>
+</body>
+</html>
